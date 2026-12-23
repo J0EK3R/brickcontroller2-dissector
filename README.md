@@ -106,6 +106,7 @@ The visible packet tree is unchanged: fields without a line of their own are hid
 ## Tests
 
     lua5.4 tests/test_ble_tools.lua                       # pure Lua unit test of BLE_Tools.lua
+    lua5.4 tests/test_cada_tools.lua                      # pure Lua unit test of CaDA_Tools.lua
     TSHARK=/path/to/tshark bash tests/run_tshark_tests.sh # runs the dissectors in tshark
     COMPARE_MAIN=1 TSHARK=... bash tests/run_tshark_tests.sh # also compares Info and packet tree with branch main
 
