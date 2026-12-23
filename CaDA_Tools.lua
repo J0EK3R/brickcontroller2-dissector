@@ -83,13 +83,11 @@ function CaDATools.Decrypt(data, offset)
         data:set_index(offset + 6, ((saved_6 & 0x0f) | (saved_8 & 0xf0)) & 0xff)
     end
 
-    -- 0x08: intended: swap the high nibble of byte 4 with the low nibble of byte 5.
-    -- NOTE: saved_4 is read from offset + 5 (not offset + 4) like in the original code. That
-    -- looks like a copy/paste typo, but correcting it would change the decoded values, so the
-    -- behaviour is deliberately preserved. Verify against the app before changing it.
+    -- 0x08: swap the high nibble of byte 4 with the low nibble of byte 5. Both bytes must be
+    -- read from their own position; the documented cipher pairs only decrypt correctly this way.
     if d0 & 0x08 ~= 0 then
         local saved_5 = data:get_index(offset + 5)
-        local saved_4 = data:get_index(offset + 5)
+        local saved_4 = data:get_index(offset + 4)
         data:set_index(offset + 5, ((saved_5 & 0xf0) | ((saved_4 & 0xf0) >> 4)) & 0xff)
         data:set_index(offset + 4, ((saved_4 & 0x0f) | ((saved_5 & 0x0f) << 4)) & 0xff)
     end
