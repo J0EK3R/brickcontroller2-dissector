@@ -3,6 +3,8 @@
 * `test_ble_tools.lua` - pure Lua unit test of `BLE_Tools.lua` with stubbed Wireshark API
   (`lua5.4 tests/test_ble_tools.lua`, run from the repository root): link layer lookup and the
   shared helpers `matches`, `hex`, `describe`, `addPayloadTrees`.
+* `test_cada_tools.lua` - pure Lua unit test of `CaDA_Tools.lua` (`lua5.4 tests/test_cada_tools.lua`): decrypts the
+  cipher pairs documented in the CaDA RaceCar document of `bluetooth-protocols`
 * `make_pcaps.py` - writes identical advertising packets as DLT 272 / 256 / 251 captures
   (payloads encrypted with a Python port of `Crypt_Tools.lua`). Used by the shell test.
   It also writes a *command sweep* (`sweep_dlt272.pcap`): frames for every MouldKing / JIE-STAR /
